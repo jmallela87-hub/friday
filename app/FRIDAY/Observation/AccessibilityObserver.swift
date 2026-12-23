@@ -39,7 +39,7 @@ final class AccessibilityObserver {
             return lines.joined(separator: "\n")
         }
 
-        if let focused = copy(context.app, kAXFocusedUIElementAttribute as CFString) as? AXUIElement {
+        if let focused = copy(context.app, kAXFocusedUIElementAttribute as CFString) as AXUIElement {
             lines.append("Focused element: \(describe(focused))")
         } else {
             lines.append("Focused element: none reported.")
@@ -155,7 +155,7 @@ final class AccessibilityObserver {
     }
 
     private func menuTitles(_ app: AXUIElement) -> [String]? {
-        guard let bar = copy(app, kAXMenuBarAttribute as CFString) as? AXUIElement,
+        guard let bar = copy(app, kAXMenuBarAttribute as CFString) as AXUIElement,
               let items = copy(bar, kAXChildrenAttribute as CFString) as? [AXUIElement] else {
             return nil
         }
