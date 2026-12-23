@@ -1,0 +1,50 @@
+name: FRIDAY macOS build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build app (no developer signing required)
+        run: |
+          xcodebuild \
+            -project FRIDAY.xcodeproj \
+            -scheme FRIDAY \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY=- \
+            CODE_SIGN_STYLE=Manual \
+            build
+
+      - name: Verify app bundle and bundled engine
+        run: |
+          APP='build/Build/Products/Debug/FRIDAY.app'
+          test -d "$APP"
+          test -x "$APP/Contents/MacOS/FRIDAY"
+          test -f "$APP/Contents/Resources/friday_engine/__init__.py"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist"
+
+      - name: Package app
+        run: ditto -c -k --sequesterRsrc --keepParent build/Build/Products/Debug/FRIDAY.app FRIDAY-macOS.zip
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FRIDAY-macOS-app
+          path: FRIDAY-macOS.zip
+          if-no-files-found: error
+          retention-days: 7

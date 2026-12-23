@@ -1,0 +1,46 @@
+# XcodeGen spec for the FRIDAY app. Regenerate after editing:   make generate   (or: xcodegen generate)
+# Layout: app/FRIDAY = Swift sources; engine/friday_engine = Python engine, copied into the app bundle's
+# Resources folder. The app launches it with the bundled Python and communicates over JSON lines.
+name: FRIDAY
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_ENTITLEMENTS: app/FRIDAY/FRIDAY.entitlements
+    # Ad-hoc signing for local builds: no Apple developer team is needed to build and run here.
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+targets:
+  FRIDAY:
+    type: application
+    platform: macOS
+    sources:
+      - path: app/FRIDAY
+        excludes:
+          - Info.plist
+          - FRIDAY.entitlements
+      # Preserve the Python package as a directory in Contents/Resources so
+      # AppSettings.engineFolderURL can resolve Resources/friday_engine.
+      - path: engine/friday_engine
+        type: folder
+    info:
+      path: app/FRIDAY/Info.plist
+      properties:
+        CFBundleName: FRIDAY
+        CFBundleDisplayName: FRIDAY
+        LSMinimumSystemVersion: "14.0"
+        LSApplicationCategoryType: public.app-category.productivity
+        NSMicrophoneUsageDescription: "FRIDAY listens for your voice commands. Nothing is recorded until you turn FRIDAY on."
+        NSAppleEventsUsageDescription: "FRIDAY uses Automation to control other apps when you ask it to."
+        NSSpeechRecognitionUsageDescription: "FRIDAY recognises speech on this Mac to hear the wake phrase and your requests. Recognition never uses a server."
+schemes:
+  FRIDAY:
+    build:
+      targets:
+        FRIDAY: all

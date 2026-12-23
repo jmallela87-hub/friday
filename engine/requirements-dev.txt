@@ -1,0 +1,2 @@
+-r requirements-adapters.txt
+pytest==9.2.0             # MIT

@@ -1,0 +1,7 @@
+# Optional adapters. Nothing in the running app imports these yet (see docs/ARCHITECTURE_AND_DEPENDENCIES.md).
+# Versions are the ones the engine tests were run with.
+pillow==13.0.0            # MIT-CMU. Used by adapters/frames.py
+numpy==2.5.5              # BSD-3-Clause and others. openWakeWord dependency
+onnxruntime==1.32.0       # MIT. openWakeWord inference
+openwakeword==0.4.0       # Apache-2.0 code. Its pretrained models are CC BY-NC-SA 4.0 (see NOTICE.md)
+piper-tts==1.9.2          # GPL-3.0-or-later. Do not distribute without resolving this (see TTS.md)

@@ -1,0 +1,2 @@
+# Core engine: standard library only. The running app needs NO pip packages.
+# Checked: bridge starts from an empty Python 3.11 venv and answers hello (see docs/TEST_REPORT.md).

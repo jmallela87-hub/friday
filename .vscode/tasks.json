@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "FRIDAY: check (engine tests + project)", "type": "shell", "command": "make check", "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] },
+    { "label": "FRIDAY: engine tests", "type": "shell", "command": "make test-engine", "group": "test", "problemMatcher": [] },
+    { "label": "FRIDAY: project check", "type": "shell", "command": "make project-check", "problemMatcher": [] },
+    { "label": "FRIDAY: Swift typecheck (macOS)", "type": "shell", "command": "make typecheck", "problemMatcher": [] },
+    { "label": "FRIDAY: generate Xcode project (macOS)", "type": "shell", "command": "make generate", "problemMatcher": [] },
+    { "label": "FRIDAY: build app (macOS)", "type": "shell", "command": "make build", "group": { "kind": "build", "isDefault": true }, "problemMatcher": [] },
+    { "label": "FRIDAY: run app (macOS)", "type": "shell", "command": "make run", "problemMatcher": [] },
+    { "label": "FRIDAY: clean", "type": "shell", "command": "make clean", "problemMatcher": [] }
+  ]
+}
